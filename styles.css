@@ -1,198 +1,120 @@
-/* charity: water Brand Colors & Fonts
-
-Primary Colors:
-- Yellow:     #FFC907
-- Blue:       #2E9DF7
-
-Secondary Colors:
-- Light Blue: #8BD1CB
-- Green:      #4FCB53
-- Orange:     #FF902A
-- Red:        #F5402C
-- Dark Green: #159A48
-- Pink:       #F16061
-
-Fonts:
-- Proxima Nova
-- Avenir
-
-*/
-
-/* 
-  Charity: Water Landing Page Styles
-  This CSS uses the provided color palette and beginner-friendly styles.
-*/
-
-/* Set up the main font and background color for the whole page */
-body {
-  background-color: #f4f8fb; /* Soft light blue for a fresh look */
-  font-family: 'Avenir', 'Proxima Nova', Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  color: #222;
+:root{
+  --yellow:#FFC907;
+  --yellow-hover:#E5B707;
+  --blue:#2E9DF7;
+  --ink:#1A1A1A;
+  --page:#f5f7fa;
+  --overlay-strong:rgba(0,0,0,.45);
+  --overlay-soft:rgba(0,0,0,.15);
 }
 
-/* Add a slight shadow and rounded corners to each section for depth */
-section {
-  background: #fff; /* White background for sections */
-  border-radius: 12px; /* Rounded corners */
-  box-shadow: 0 2px 8px rgba(46, 157, 247, 0.07); /* Soft blue shadow */
-  margin: 24px 10px; /* Space between sections */
-  padding: 24px 16px;
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--page);
+  color:var(--ink);
+  font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.45;
 }
 
-/* Hero Section Styles */
+h1,h2,h3{
+  font-family:"Montserrat","Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  margin:0;
+}
+
+/* = Nav = */
+.nav{
+  position:fixed; inset:0 0 auto 0; height:70px; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 28px; color:#fff;
+  background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0));
+}
+.brand-word{
+  font-weight:800; letter-spacing:.14em; font-size:.92rem;
+}
+.links a{
+  color:#fff; text-decoration:none; font-weight:700; margin-left:28px; letter-spacing:.04em;
+}
+.links a:hover{ color:var(--yellow); }
+
+/* = Hero = */
 .hero {
-  position: relative; /* Needed for overlay */
-  /* Set a background image that covers the whole section */
-  background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80');
-  background-size: cover;      /* Make the image cover the whole area */
-  background-position: center; /* Center the image */
-  background-repeat: no-repeat;
-  color: #fff;                 /* White text for contrast */
-  text-align: center;          /* Center the text */
-  padding: 60px 20px;          /* Add space above and below */
-  border-radius: 0 0 16px 16px; /* Only round bottom corners */
-
-  /* Add a dark overlay for better text readability */
-  /* This uses a simple linear-gradient overlay */
-  background-blend-mode: darken;
-  background-color: rgba(46, 157, 247, 0.45); /* Blue overlay */
-}
-
-/* Make the headline bold and modern */
-.hero h1 {
-  font-size: 2.5em;
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin-bottom: 15px;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.15); /* Soft shadow for readability */
-}
-
-/* Style the subheadline */
-.hero p {
-  font-size: 1.2em;
-  margin-top: 0;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.12);
-}
-
-/* Story Section Styles */
-.story {
-  background-color: #8BD1CB; /* Secondary Light Blue */
-  color: #222;
+  position: relative;
+  height: 100vh; /* Full screen height */
+  background: url("img/Woman Pumping Water.jpeg") no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 30px 20px;
-}
-
-/* Add accent color to section headings */
-h2 {
-  color: #2E9DF7; /* Primary blue */
-  margin-top: 0;
-  font-weight: bold;
-}
-
-/* Call-to-Action Section Styles */
-.call-to-action {
-  background-color: #FFC907; /* Primary Yellow */
-  color: #222;
-  text-align: center;
-  padding: 30px 20px;
-}
-
-/* Style the impact story image */
-.impact-image {
-  width: 100%;
-  max-width: 320px;
-  border-radius: 10px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(46, 157, 247, 0.10);
-}
-
-/* Donate Button Styles */
-.donate-button {
-  display: inline-block;
-  background-color: #4FCB53; /* Green */
   color: #fff;
-  padding: 14px 32px;
-  text-decoration: none;
-  border-radius: 6px;
-  font-weight: bold;
-  font-size: 1.1em;
-  margin-top: 18px;
-  box-shadow: 0 2px 8px rgba(79, 203, 83, 0.10);
-  transition: background 0.3s, transform 0.2s;
-  border: none;
-  cursor: pointer;
+}
+.hero::before{
+  content:""; position:absolute; inset:0; z-index:-2;
+  background:
+    linear-gradient(180deg,var(--overlay-strong),var(--overlay-soft)),
+    url("Woman Pumping Water.jpeg");
+  background-size:cover;
+  background-position:55% center;
+  filter:saturate(1.05);
+}
+.hero::after{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(60% 60% at 55% 40%,rgba(0,0,0,0) 0%,rgba(0,0,0,.28) 100%);
 }
 
-/* Change button color when hovered */
-.donate-button:hover {
-  background-color: #159A48; /* Dark Green */
-  transform: translateY(-2px) scale(1.04); /* Slight lift */
+.hero-inner{
+  width:min(1100px,92%); margin-top:48px;
 }
 
-/* Add some spacing between sections */
-section {
-  margin-bottom: 20px;
+.eyebrow{
+  text-transform:uppercase; letter-spacing:.18em; font-weight:800; font-size:.9rem;
+  margin:4px 0 18px; opacity:.95;
 }
 
-/* 
-  Media Queries for Responsive Design
-  Media queries help make your website look good on different screen sizes,
-  like phones (small screens) and computers (large screens).
-*/
-
-/* This media query applies styles when the screen is 600px wide or less (like on most phones) */
-@media (max-width: 600px) {
-  /* Make hero section padding smaller on small screens */
-  .hero {
-    padding: 32px 8px;
-    font-size: 1em;
-  }
-
-  /* Make headline font size smaller so it fits on small screens */
-  .hero h1 {
-    font-size: 1.4em;
-  }
-
-  /* Make subheadline font size smaller */
-  .hero p {
-    font-size: 1em;
-  }
-
-  /* Make story and call-to-action sections have less padding */
-  .story,
-  .call-to-action,
-  .donation-section {
-    padding: 14px 8px;
-  }
-
-  /* Make impact story image smaller and stack above the text */
-  .impact-content {
-    display: block; /* Stack items vertically */
-    text-align: center;
-  }
-
-  .impact-image {
-    width: 90%;    /* Make image take up most of the width */
-    max-width: 220px;
-  }
+.headline{
+  font-weight:800; text-transform:uppercase; letter-spacing:.06em;
+  font-size:clamp(30px,6vw,74px); line-height:1.06; margin:0 0 18px;
+}
+.headline span{
+  display:inline; background:rgba(0,0,0,.28);
+  padding:.15em .3em; border-radius:4px;
+  box-decoration-break:clone; -webkit-box-decoration-break:clone;
 }
 
-/* This media query applies styles when the screen is wider than 600px (like on tablets and computers) */
-@media (min-width: 601px) {
-  /* Show image and text side by side in the impact story */
-  .impact-content {
-    display: flex;           /* Place items in a row */
-    align-items: center;     /* Vertically center items */
-    justify-content: center; /* Center the whole group */
-    gap: 28px;               /* Space between image and text */
-    text-align: left;
-    max-width: 800px;
-    margin: 0 auto;
-  }
+.sub{
+  max-width:70ch; color:#f0f0f0;
+  font-size:clamp(16px,2.2vw,18px); margin:10px 0 26px;
+}
 
-  .impact-image {
-    width: 300px;
-  }
+.cta{
+  display:inline-block; background:var(--yellow); color:#111;
+  padding:16px 28px; border-radius:999px; font-weight:800; font-size:1.05rem;
+  text-decoration:none; box-shadow:0 10px 30px rgba(0,0,0,.28);
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.cta:hover{
+  background:var(--yellow-hover);
+  transform:translateY(-2px);
+  box-shadow:0 14px 36px rgba(0,0,0,.34);
+}
+
+/* bottom-left brand lockup on white */
+.lockup{
+  position:absolute; left:18px; bottom:18px; z-index:4;
+  display:inline-flex; align-items:center; gap:10px;
+  background:#fff; color:#111; padding:10px 14px; border-radius:16px;
+  border:1px solid rgba(0,0,0,.06); box-shadow:0 12px 26px rgba(0,0,0,.18);
+}
+.lockup .logo-can{ width:22px; height:auto; display:block; }
+.lockup .logo-type{ font-weight:800; letter-spacing:.02em; }
+
+/* = Responsive tweaks = */
+@media (max-width:900px){
+  .links{display:none}
+  .headline{font-size:clamp(28px,8vw,56px)}
+}
+@media (max-width:520px){
+  .brand-word{font-size:.85rem; letter-spacing:.12em}
+  .eyebrow{font-size:.82rem}
+  .cta{padding:14px 22px; font-size:1rem}
 }
